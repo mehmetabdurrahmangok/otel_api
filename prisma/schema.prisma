@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Auth işlemleri için standart Kullanıcı Modeli
+model User {
+  id        String   @id @default(uuid()) // Rastgele uzun ID (güvenli)
+  email     String   @unique
+  password  String   // Şifrelenmiş (Hashed) halini saklayacağız
+  name      String?
+  role      Role     @default(USER) // Rol yönetimi için
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  USER
+  ADMIN
+}
